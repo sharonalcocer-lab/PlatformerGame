@@ -10,8 +10,22 @@ class Load extends Phaser.Scene {
         this.load.atlas("platformer_characters", "tilemap-characters-packed.png", "tilemap-characters-packed.json");
 
         // Load tilemap information
-        this.load.image("tilemap_tiles", "tilemap_packed.png");                         // Packed tilemap
+        this.load.image("tilemap_tiles", "tilemap_packed.png");
+        this.load.image("tilemap_tiles_2", "tilemap_packed_1.png");                            // Packed tilemap
         this.load.tilemapTiledJSON("platformer-level-1", "platformer-level-1.tmj");   // Tilemap in JSON
+
+        this.load.spritesheet("tilemap_sheet", "tilemap_packed.png", {
+           frameWidth: 18,
+           frameHeight: 18
+       });
+
+       this.load.spritesheet("tilemap_sheet_2", "tilemap_packed_1.png", {
+           frameWidth: 18,
+           frameHeight: 18
+       });
+
+
+        this.load.multiatlas("kenny-particles", "kenny-particles.json");
     }
 
     create() {
@@ -46,7 +60,7 @@ class Load extends Phaser.Scene {
         });
 
          // ...and pass to the next Scene
-         this.scene.start("platformerScene");
+         this.scene.start("titleScene");
     }
 
     // Never get here since a new scene is started in create()
